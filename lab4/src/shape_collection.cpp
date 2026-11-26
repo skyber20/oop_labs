@@ -102,7 +102,7 @@ std::size_t ShapeCollection::size() const noexcept {
     return size_;
 }
 
-const Shape& ShapeCollection::at(std::size_t index) const {
+const Shape& ShapeCollection::operator[](std::size_t index) const {
     if (index >= size_) {
         throw std::out_of_range("Invalid index");
     }

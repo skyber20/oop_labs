@@ -23,7 +23,7 @@ public:
     bool remove(std::size_t index);
 
     [[nodiscard]] std::size_t size() const noexcept;
-    [[nodiscard]] const Shape& at(std::size_t index) const;
+    [[nodiscard]] const Shape& operator[](std::size_t index) const;
     [[nodiscard]] double totalMetric() const;
 };
 }

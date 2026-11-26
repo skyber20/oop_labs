@@ -16,7 +16,7 @@ int main() {
     shapes.add(sector);
 
     for (std::size_t i{0}; i < shapes.size(); ++i) {
-        std::cout << shapes.at(i) << '\n';
+        std::cout << shapes[i] << '\n';
     }
 
     std::cout << "Суммарная площадь: " << shapes.totalMetric() << '\n';
@@ -24,11 +24,11 @@ int main() {
               << circle.containsPoint({1.0, 1.0}) << '\n';
 
     for (std::size_t i{0}; i < shapes.size(); ++i) {
-        if (const auto* c = dynamic_cast<const lab4::Circle*>(&shapes.at(i))) {
+        if (const auto* c = dynamic_cast<const lab4::Circle*>(&shapes[i])) {
             std::cout << "Радиус круга: " << c->radius() << '\n';
-        } else if (const auto* e = dynamic_cast<const lab4::Ellipse*>(&shapes.at(i))) {
+        } else if (const auto* e = dynamic_cast<const lab4::Ellipse*>(&shapes[i])) {
             std::cout << "Эллипс является кругом: " << e->isCircle() << '\n';
-        } else if (const auto* s = dynamic_cast<const lab4::Sector*>(&shapes.at(i))) {
+        } else if (const auto* s = dynamic_cast<const lab4::Sector*>(&shapes[i])) {
             std::cout << "Сектор является полукругом: " << s->isSemicircle() << '\n';
         }
     }
