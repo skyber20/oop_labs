@@ -4,7 +4,7 @@
 #include <cstddef>
 
 namespace lab4 {
-class ShapeCollection {
+class ShapeCollection final {
 private:
     std::size_t size_;
     std::size_t capacity_;
