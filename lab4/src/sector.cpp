@@ -1,8 +1,7 @@
 #include "lab4/sector.hpp"
 #include <cmath>
-#include <istream>
+#include <iostream>
 #include <numbers>
-#include <ostream>
 #include <stdexcept>
 
 namespace lab4 {
@@ -51,14 +50,14 @@ void Sector::print(std::ostream& out) const {
 void Sector::read(std::istream& in) {
     double radius;
     double angle;
-    if (in >> radius >> angle) {
-        if (radius <= 0.0 ||
-            angle < 0.0 || angle > 2.0 * std::numbers::pi) {
-            in.setstate(std::ios::failbit);
-        } else {
-            radius_ = radius;
-            angle_ = angle;
+
+    if (!(in >> radius >> angle) || radius <= 0.0 ||
+        angle < 0.0 || angle > 2.0 * std::numbers::pi) {
+        std::cerr << "Invalid sector\n";
+        return;
         }
-    }
+
+    radius_ = radius;
+    angle_ = angle;
 }
 }

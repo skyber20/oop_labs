@@ -82,7 +82,7 @@ TEST(ShapeTest, InvalidDimensions) {
     lab4::Circle circle;
     std::istringstream in("-2");
     in >> circle;
-    EXPECT_TRUE(in.fail());
+    EXPECT_DOUBLE_EQ(circle.radius(), 1.0);
 }
 
 TEST(ShapeCollectionTest, BasicOperations) {
@@ -94,7 +94,7 @@ TEST(ShapeCollectionTest, BasicOperations) {
     shapes.add(lab4::Ellipse(2.0, 1.0));
     EXPECT_EQ(shapes.size(), 2U);
     EXPECT_NEAR(shapes.totalMetric(), 6.0 * std::numbers::pi, lab4::eps);
-    EXPECT_NE(dynamic_cast<const lab4::Ellipse*>(&shapes.at(1)), nullptr);
+    EXPECT_NE(dynamic_cast<const lab4::Ellipse*>(&shapes[1]), nullptr);
     EXPECT_TRUE(shapes.remove(0));
     EXPECT_EQ(shapes.size(), 1U);
 }
@@ -104,11 +104,11 @@ TEST(ShapeCollectionTest, CopyAndMove) {
     first.add(lab4::Circle(2.0));
 
     lab4::ShapeCollection copy(first);
-    EXPECT_NE(&first.at(0), &copy.at(0));
+    EXPECT_NE(&first[0], &copy[0]);
 
     lab4::ShapeCollection assigned;
     assigned = first;
-    EXPECT_NE(&first.at(0), &assigned.at(0));
+    EXPECT_NE(&first[0], &assigned[0]);
 
     lab4::ShapeCollection moved(std::move(copy));
     EXPECT_EQ(copy.size(), 0U);

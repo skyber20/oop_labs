@@ -1,8 +1,6 @@
 #include "lab4/circle.hpp"
-#include <cmath>
-#include <istream>
+#include <iostream>
 #include <numbers>
-#include <ostream>
 #include <stdexcept>
 
 namespace lab4 {
@@ -36,12 +34,12 @@ void Circle::print(std::ostream& out) const {
 
 void Circle::read(std::istream& in) {
     double radius;
-    if (in >> radius) {
-        if (radius <= 0.0) {
-            in.setstate(std::ios::failbit);
-        } else {
-            radius_ = radius;
-        }
+
+    if (!(in >> radius) || radius <= 0.0) {
+        std::cerr << "Invalid radius\n";
+        return;
     }
+
+    radius_ = radius;
 }
 }

@@ -1,8 +1,7 @@
 #include "lab4/ellipse.hpp"
 #include <cmath>
-#include <istream>
+#include <iostream>
 #include <numbers>
-#include <ostream>
 #include <stdexcept>
 
 namespace lab4 {
@@ -37,13 +36,13 @@ void Ellipse::print(std::ostream& out) const {
 void Ellipse::read(std::istream& in) {
     double a;
     double b;
-    if (in >> a >> b) {
-        if (a <= 0.0 || b <= 0.0) {
-            in.setstate(std::ios::failbit);
-        } else {
-            a_ = a;
-            b_ = b;
-        }
+
+    if (!(in >> a >> b) || a <= 0.0 || b <= 0.0) {
+        std::cerr << "Invalid semi-axes\n";
+        return;
     }
+
+    a_ = a;
+    b_ = b;
 }
 }
